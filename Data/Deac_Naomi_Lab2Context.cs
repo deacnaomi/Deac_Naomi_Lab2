@@ -18,5 +18,6 @@ namespace Deac_Naomi_Lab2.Data
         public DbSet<Deac_Naomi_Lab2.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<Author> Author { get; set; } = default!;
 
+
     }
 }
