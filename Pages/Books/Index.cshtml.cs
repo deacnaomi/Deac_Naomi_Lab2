@@ -20,15 +20,17 @@ namespace Deac_Naomi_Lab2.Pages.Books
         }
 
         public IList<Book> Book { get; set; } = new List<Book>();
+        public BookData BookD { get; set; } = new BookData();
+        public int BookID { get; set; }
+        public int CategoryID { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public int? AuthorID { get; set; }
 
         public SelectList AuthorList { get; set; } = default!;
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id, int? categoryID)
         {
-       
             AuthorList = new SelectList(
                 await _context.Author
                     .OrderBy(a => a.LastName)
@@ -39,7 +41,10 @@ namespace Deac_Naomi_Lab2.Pages.Books
 
             var query = _context.Book
                 .Include(b => b.Publisher)
-                .Include(b => b.Author)  
+                .Include(b => b.Author)
+                .Include(b => b.BookCategories!)
+                    .ThenInclude(bc => bc.Category)
+                .AsNoTracking()
                 .AsQueryable();
 
             if (AuthorID.HasValue)
@@ -47,7 +52,17 @@ namespace Deac_Naomi_Lab2.Pages.Books
                 query = query.Where(b => b.AuthorID == AuthorID.Value);
             }
 
-            Book = await query.ToListAsync();
+            var list = await query.OrderBy(b => b.Title).ToListAsync();
+
+            Book = list;
+            BookD.Books = list;
+
+            if (id != null)
+            {
+                BookID = id.Value;
+                var book = list.Single(i => i.ID == id.Value);
+                BookD.Categories = book.BookCategories.Select(s => s.Category);
+            }
         }
     }
 }
