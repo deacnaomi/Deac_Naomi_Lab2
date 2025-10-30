@@ -23,7 +23,7 @@ namespace Deac_Naomi_Lab2.Models
 
         [DataType(DataType.Date)]
         [Display(Name = "Publishing Date")]
-        public DateTime PublishingDate { get; set; }
+        public DateTime PublishingDate { get; set; } 
 
         [Display(Name = "Publisher")]
         public int? PublisherID { get; set; }

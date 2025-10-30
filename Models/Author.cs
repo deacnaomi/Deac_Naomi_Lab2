@@ -1,21 +1,25 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Deac_Naomi_Lab2.Models
 {
     public class Author
     {
-        public int ID { get; set; }   // cheia primară
+        public int ID { get; set; }
 
-        [Required, StringLength(50)]
-        [Display(Name = "First Name")]
-        public string FirstName { get; set; } = string.Empty;
+        public string FirstName { get; set; }
 
-        [Required, StringLength(50)]
-        [Display(Name = "Last Name")]
-        public string LastName { get; set; } = string.Empty;
+        public string LastName { get; set; }
 
-        // proprietate calculată utilă pentru afișare
-        [Display(Name = "Author")]
-        public string FullName => $"{FirstName} {LastName}";
+        [Display(Name = "Full Name")]
+        public string FullName
+        {
+            get
+            {
+                return FirstName + " " + LastName;
+            }
+        }
+
+        public ICollection<Book>? Books { get; set; }
     }
 }
